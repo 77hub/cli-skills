@@ -1,0 +1,20 @@
+{
+  "version": "1.2.0",
+  "skills": [
+    {
+      "name": "qiqi-cli",
+      "type": "minor",
+      "changelog": "新增指标库查询（describe/query indicator）与下钻指引；更新报销单发票关联为子表 invoices 写法并移除 --debug 说明"
+    },
+    {
+      "name": "qiqi-cli-installation",
+      "type": "patch",
+      "changelog": "更新 @77hub/cli 可选平台子包安装与故障恢复说明，明确禁止 --no-optional / --omit=optional"
+    },
+    {
+      "name": "qiqi-solution-design",
+      "type": "minor",
+      "changelog": "新增企企服务业 ERP 需求理解与实施方案设计技能，提供架构红线速查与最佳实践模式卡"
+    }
+  ]
+}

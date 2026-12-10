@@ -34,7 +34,7 @@ qiqi --version
 
 ## npm 取包失败
 
-安装失败时以 npm / postinstall 的原始输出为准。普通用户安装不把服务地址下载当作补偿路径：平台包应已随 npm 提供 qiqi 可执行文件。若输出仍出现 `fetching CLI binary from` 或 `binary installation failed`，属于极少数情况——原样保留脚本错误并停止，不要去诊断 qiqi 服务地址、业务对象服务、代理或证书，也不要用代理环境变量或 `curl` 为服务地址做补偿。
+安装失败时以 npm 的原始输出为准。平台可执行文件随官方 npm 的 `@77hub/cli-<platform>` 可选平台子包直接分发，不走服务地址下载补偿路径：不要因安装报错去诊断 qiqi 服务地址、业务对象服务、代理或证书，也不要用代理环境变量或 `curl` 为服务地址做补偿。安装时禁止附加 `--no-optional` 或 `--omit=optional`，以免跳过当前平台二进制子包。
 
 分别查询当前 npm 配置和官方 npm registry，确认主包与当前平台包是否可发现：
 
@@ -48,13 +48,13 @@ npm view @77hub/cli@latest version --registry=https://registry.npmjs.org/
   npm install --global @77hub/cli@latest --registry=https://registry.npmjs.org/
   ```
 - 两条都失败：依据原始 DNS、连接超时、代理或 CA 错误修复网络，再重新查询。
-- 两条都成功：继续检查当前平台 optional 包、本地安装权限，或按原始错误处理完整性 / 平台不支持问题。
+- 两条都成功：继续检查当前平台 optional 子包是否被跳过、本地安装权限，或按原始错误处理完整性 / 平台不支持问题。
 
 网络或权限恢复后重跑安装并验证结果：
 
 ```sh
 npm list --global @77hub/cli --depth=0
-npm rebuild --global @77hub/cli
+npm install --global @77hub/cli@latest
 qiqi --version
 ```
 

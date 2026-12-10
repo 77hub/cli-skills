@@ -31,4 +31,4 @@
 
 - `CLI_USAGE_ERROR` 表示命令或参数写错了，不是业务拒绝。按 `error.problems` 的 `path`、`message`、`expected` 修正，再按提示查看命令帮助。
 - 记录不存在和无权访问可能返回同一种错误，不据此推断记录是否存在。
-- 使用 `--format json` 时，成功结果输出到 stdout，错误以 JSON 输出到 stderr。
+- 使用 `--format json` 时，成功结果输出到 stdout，错误以结构化 JSON 输出到 stderr。

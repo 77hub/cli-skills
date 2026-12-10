@@ -13,6 +13,7 @@
 | Core | `qiqi-cli` | 已就绪 CLI 的 Profile 与身份、运行时发现、查询完整性、单据与档案的创建和修改、记录动作、附件和结果恢复。 |
 | Project | `qiqi-project` | 项目、任务与工时的业务工作流。 |
 | Project | `qiqi-project-financial-analysis` | 项目经营的财务事实模型、真实查询路径、项目预算执行与利润口径。 |
+| Solution | `qiqi-solution-design` | 企企服务业 ERP 需求理解、架构红线校验、选型权衡与实施方案设计方法论。 |
 
 安装 Core 与运行 Core 分别负责接入和日常 CLI 使用；具体业务语义由 Foundation 和 Project 层承接。每个 Skill 可被独立安装，完整安装时由引用关系自动带出所需依赖。
 

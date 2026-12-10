@@ -35,7 +35,7 @@ qiqi describe creation <ObjectType> --bill-type-id <类型value> --format json
 
 重点看：
 
-- `guidance`：本对象的填写方式。例如报销单分为“手工填写费用明细”和“按已进池发票生成”，后者在 `input.groups` 中提供发票分组，细节见 `inputSchema`。
+- `guidance`：本对象的填写方式。例如报销单既可手工填写无票费用行，也可在对应费用子表行的 `invoices[].receivedInvoiceId`（或模板开放的单头 `data.invoices[].receivedInvoiceId`）关联已进池发票自动带出票面金额与税额，并支持同一张报销单混填带票行与无票行。
 - `fields`、`details`：表头和明细字段。`required=true` 为必填；`access=readOnly` 不填写，包括自动编号的 `code`。
 - 字段上的 `candidates`：本次允许选择的范围（如费用科目、报销凭证），按事实从 `value/label` 中选。`complete=false` 表示未列全，结合 `hint` 细化查找。
 - `recentRecords.refs`：本人最近创建的同类型数据（单据或档案），可作为填写参考；没有返回时就不参考。
@@ -66,15 +66,23 @@ qiqi records get <recentRecords中的ref或用户指定的记录> --fields "<相
 
 ### 4. 写输入文件并预览
 
-把输入写进 UTF-8 文件 `creation.json`。业务字段放在 `data`，来源参数（如报销单的发票分组）放在同级 `input`；普通填写只需 `data`。明细写成数组，一项一行，新建时不写 `id`。以报销单手工填写两条费用明细为例，字段名和值都以本次契约为准：
+把输入写进 UTF-8 文件 `creation.json`。全部单头与明细字段统一放在 `data` 中（明细写成数组，一项一行，新建时不写 `id`；报销单关联已进池发票时直接在对应费用明细行的 `invoices` 子表中填写 `receivedInvoiceId`，无需也不能使用 `input.groups`）。以报销单混填一条带票费用明细与一条手填无票费用明细为例，字段名和值都以本次契约为准：
 
 ```json
 {
   "data": {
     "description": "10 月客户拜访费用",
     "reimburseOthers": [
-      { "costId": "<交通费用value>", "activityDate": "2026-10-20", "originAmount": "86.50" },
-      { "costId": "<餐费value>", "activityDate": "2026-10-20", "originAmount": "120.00", "description": "客户午餐" }
+      {
+        "costId": "<交通费用value>",
+        "invoices": [{ "receivedInvoiceId": "ReceivedInvoice:<发票ID>" }]
+      },
+      {
+        "costId": "<餐费value>",
+        "activityDate": "2026-10-20",
+        "originAmount": "120.00",
+        "description": "客户午餐"
+      }
     ]
   }
 }

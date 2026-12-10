@@ -1,6 +1,6 @@
 ---
 name: qiqi-cli
-description: 使用已就绪的 qiqi 命令处理企企服务业ERP通用工作。需要核对身份与 profile、查看或切换默认工作组织、发现对象和字段、查询记录或已有报表、聚合统计或工作视图、处理分页和大输出、判断能否创建、新建或修改单据与档案、执行单据或审批动作、删除记录、处理附件，或核查结果不明确的写入时使用。
+description: 使用已就绪的 qiqi 命令处理企企服务业ERP通用工作。需要核对身份与 profile、查看或切换默认工作组织、发现对象和字段、查询记录或已有报表、查询指标库指标与多维汇总、聚合统计或工作视图、处理分页和大输出、判断能否创建、新建或修改单据与档案、执行单据或审批动作、删除记录、处理附件，或核查结果不明确的写入时使用。
 ---
 
 # 企企服务业ERP qiqi
@@ -34,6 +34,7 @@ description: 使用已就绪的 qiqi 命令处理企企服务业ERP通用工作�
 | 按文本跨对象找候选 | `seek` |
 | 按条件查询记录 | `query list` |
 | 合计、分组统计或度量互比 | `query aggregate` |
+| 查询指标库指标与多维汇总 | `describe indicators`、`describe indicator`、`query indicator`，见 [指标库查询](references/indicator-query.md) |
 | 查询当前企业已有的报表 | `describe reports`、`describe report`、`query report`，见 [报表查询](references/report-query.md) |
 | 查找枚举或引用候选值 | `query values` |
 | 工作台预置视图（如我的单据、待我审批） | 先 `describe view` 匹配，再 `query view` |
@@ -42,7 +43,7 @@ description: 使用已就绪的 qiqi 命令处理企企服务业ERP通用工作�
 | 处理附件 | `records attachments list/url/upload/delete` |
 | 专用业务命令 | 从 `qiqi --help` 的「业务命令」起逐级找到叶子命令 |
 
-用户明确要求已有报表、或流程指定了报表时才用报表命令；不要仅凭“毛利率”等通用词就选定报表。视图未匹配时不要猜 `viewId`，也不要逐个对象用 `query list` 去拼出同一视图。
+按数据粒度选择查询入口：单对象明细或即时合计/分组用 `query list` / `query aggregate`；企业标准经营指标（如签约额、回款额、应收应付余额、费用发生额、同环比与多指标派生计算）用 `describe indicators` / `describe indicator` / `query indicator`，需要追查异常明细时按 `describe indicator` 返回的 `drillTargets` 下钻；用户明确要求已有报表或流程指定了报表方案时才用 `describe/query report`，不要仅凭“毛利率”等通用词就选定报表。视图未匹配时不要猜 `viewId`，也不要逐个对象用 `query list` 去拼出同一视图。
 
 提交、撤回、同意、驳回是记录上的动作，走 `describe actions` 与 `do-action`。调用成功或返回 `data={}` 不能证明已提交、审批完成或已付款，需要时用 `records get` 回读状态。
 
@@ -75,6 +76,7 @@ description: 使用已就绪的 qiqi 命令处理企企服务业ERP通用工作�
 - 发现对象、字段、候选值、视图或读取单条记录：[object-discovery.md](references/object-discovery.md)
 - 查询记录列表、构造条件、分页：[list-query.md](references/list-query.md)
 - 合计、分组统计：[aggregate-query.md](references/aggregate-query.md)
+- 指标库：[indicator-query.md](references/indicator-query.md)
 - 报表：[report-query.md](references/report-query.md)
 - 时间值：[temporal-values.md](references/temporal-values.md)
 - 新建或修改单据、档案：[create-and-edit-records.md](references/create-and-edit-records.md)
